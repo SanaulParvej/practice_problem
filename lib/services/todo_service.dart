@@ -7,10 +7,8 @@ class TodoService {
   static TodoService? _instance;
   List<Todo> _todos = [];
 
-  // Private constructor for singleton
   TodoService._();
 
-  // Singleton instance getter
   static TodoService get instance {
     _instance ??= TodoService._();
     return _instance!;
@@ -33,7 +31,9 @@ class TodoService {
   Future<void> saveTodos() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final todosJson = _todos.map((todo) => jsonEncode(todo.toJson())).toList();
+      final todosJson = _todos
+          .map((todo) => jsonEncode(todo.toJson()))
+          .toList();
       await prefs.setStringList(_todosKey, todosJson);
     } catch (e) {
       // Handle error silently or show user notification
@@ -61,7 +61,9 @@ class TodoService {
   Future<void> toggleTodoCompletion(String id) async {
     final index = _todos.indexWhere((todo) => todo.id == id);
     if (index != -1) {
-      _todos[index] = _todos[index].copyWith(isCompleted: !_todos[index].isCompleted);
+      _todos[index] = _todos[index].copyWith(
+        isCompleted: !_todos[index].isCompleted,
+      );
       await saveTodos();
     }
   }
@@ -80,11 +82,11 @@ class TodoService {
 
   List<Todo> searchTodos(String query) {
     if (query.isEmpty) return _todos;
-    
+
     final lowercaseQuery = query.toLowerCase();
     return _todos.where((todo) {
       return todo.title.toLowerCase().contains(lowercaseQuery) ||
-             todo.description.toLowerCase().contains(lowercaseQuery);
+          todo.description.toLowerCase().contains(lowercaseQuery);
     }).toList();
   }
 

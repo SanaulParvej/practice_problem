@@ -12,12 +12,13 @@ class TodoListScreen extends StatefulWidget {
   State<TodoListScreen> createState() => _TodoListScreenState();
 }
 
-class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStateMixin {
+class _TodoListScreenState extends State<TodoListScreen>
+    with TickerProviderStateMixin {
   final TodoService _todoService = TodoService.instance;
   final TextEditingController _searchController = TextEditingController();
   late AnimationController _fabAnimationController;
   late Animation<double> _fabAnimation;
-  
+
   List<Todo> _filteredTodos = [];
   String _searchQuery = '';
   TodoFilter _currentFilter = TodoFilter.all;
@@ -54,7 +55,6 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Ensure todos are loaded when screen becomes active
     if (_todoService.todos.isEmpty) {
       _loadTodos();
     }
@@ -63,12 +63,10 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
   void _applyFilters() {
     List<Todo> todos = _todoService.todos;
 
-    // Apply search filter
     if (_searchQuery.isNotEmpty) {
       todos = _todoService.searchTodos(_searchQuery);
     }
 
-    // Apply status filter
     switch (_currentFilter) {
       case TodoFilter.all:
         break;
@@ -107,7 +105,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
   Future<void> _deleteTodo(Todo todo) async {
     await _todoService.deleteTodo(todo.id);
     _applyFilters();
-    
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -184,7 +182,10 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
           hintText: 'Search todos...',
           prefixIcon: const Icon(Icons.search),
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 12,
+          ),
         ),
       ),
     );
@@ -226,7 +227,12 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
     );
   }
 
-  Widget _buildStatCard(String title, String count, IconData icon, Color color) {
+  Widget _buildStatCard(
+    String title,
+    String count,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -244,10 +250,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
               fontWeight: FontWeight.bold,
             ),
           ),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(title, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -273,8 +276,8 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
             ),
             const SizedBox(height: 8),
             Text(
-              _searchQuery.isNotEmpty 
-                  ? 'Try adjusting your search' 
+              _searchQuery.isNotEmpty
+                  ? 'Try adjusting your search'
                   : 'Tap the + button to add your first todo',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.outline,
@@ -319,12 +322,12 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: todo.isCompleted 
+                color: todo.isCompleted
                     ? Theme.of(context).colorScheme.primary
                     : Theme.of(context).colorScheme.outline,
                 width: 2,
               ),
-              color: todo.isCompleted 
+              color: todo.isCompleted
                   ? Theme.of(context).colorScheme.primary
                   : Colors.transparent,
             ),
@@ -341,7 +344,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
           todo.title,
           style: TextStyle(
             decoration: todo.isCompleted ? TextDecoration.lineThrough : null,
-            color: todo.isCompleted 
+            color: todo.isCompleted
                 ? Theme.of(context).colorScheme.outline
                 : Theme.of(context).colorScheme.onSurface,
           ),
@@ -352,7 +355,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: todo.isCompleted 
+                  color: todo.isCompleted
                       ? Theme.of(context).colorScheme.outline
                       : Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -449,19 +452,21 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 16),
-            ...TodoFilter.values.map((filter) => ListTile(
-              title: Text(filter.displayName),
-              leading: Radio<TodoFilter>(
-                value: filter,
-                groupValue: _currentFilter,
-                onChanged: (value) {
-                  if (value != null) {
-                    _onFilterChanged(value);
-                    Navigator.pop(context);
-                  }
-                },
+            ...TodoFilter.values.map(
+              (filter) => ListTile(
+                title: Text(filter.displayName),
+                leading: Radio<TodoFilter>(
+                  value: filter,
+                  groupValue: _currentFilter,
+                  onChanged: (value) {
+                    if (value != null) {
+                      _onFilterChanged(value);
+                      Navigator.pop(context);
+                    }
+                  },
+                ),
               ),
-            )),
+            ),
           ],
         ),
       ),
@@ -471,9 +476,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
   void _navigateToAddEditTodo({Todo? todo}) async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => AddEditTodoScreen(todo: todo),
-      ),
+      MaterialPageRoute(builder: (context) => AddEditTodoScreen(todo: todo)),
     );
 
     if (result == true) {
@@ -482,11 +485,7 @@ class _TodoListScreenState extends State<TodoListScreen> with TickerProviderStat
   }
 }
 
-enum TodoFilter {
-  all,
-  pending,
-  completed,
-}
+enum TodoFilter { all, pending, completed }
 
 extension TodoFilterExtension on TodoFilter {
   String get displayName {

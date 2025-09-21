@@ -17,7 +17,7 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
   final TodoService _todoService = TodoService.instance;
-  
+
   Priority _selectedPriority = Priority.medium;
   DateTime? _selectedDueDate;
   bool _isLoading = false;
@@ -49,7 +49,9 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
 
     try {
       final todo = Todo(
-        id: _isEditing ? widget.todo!.id : DateTime.now().millisecondsSinceEpoch.toString(),
+        id: _isEditing
+            ? widget.todo!.id
+            : DateTime.now().millisecondsSinceEpoch.toString(),
         title: _titleController.text.trim(),
         description: _descriptionController.text.trim(),
         priority: _selectedPriority,
@@ -68,7 +70,11 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
         Navigator.pop(context, true);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(_isEditing ? 'Todo updated successfully!' : 'Todo created successfully!'),
+            content: Text(
+              _isEditing
+                  ? 'Todo updated successfully!'
+                  : 'Todo created successfully!',
+            ),
             backgroundColor: Theme.of(context).colorScheme.primary,
           ),
         );
@@ -174,18 +180,16 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
       children: [
         Text(
           'Title',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         TextFormField(
           controller: _titleController,
           decoration: InputDecoration(
             hintText: 'Enter todo title',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
             fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
             prefixIcon: const Icon(Icons.title),
@@ -199,9 +203,7 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
             }
             return null;
           },
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(100),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(100)],
         ),
       ],
     );
@@ -213,26 +215,22 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
       children: [
         Text(
           'Description',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         TextFormField(
           controller: _descriptionController,
           decoration: InputDecoration(
             hintText: 'Enter todo description (optional)',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             filled: true,
             fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
             prefixIcon: const Icon(Icons.description),
           ),
           maxLines: 4,
-          inputFormatters: [
-            LengthLimitingTextInputFormatter(500),
-          ],
+          inputFormatters: [LengthLimitingTextInputFormatter(500)],
         ),
       ],
     );
@@ -244,9 +242,9 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
       children: [
         Text(
           'Priority',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         Container(
@@ -284,7 +282,7 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
   Widget _buildPriorityIcon(Priority priority) {
     IconData icon;
     Color color;
-    
+
     switch (priority) {
       case Priority.low:
         icon = Icons.keyboard_arrow_down;
@@ -309,9 +307,9 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
       children: [
         Text(
           'Due Date',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         InkWell(
@@ -323,7 +321,9 @@ class _AddEditTodoScreenState extends State<AddEditTodoScreen> {
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+                color: Theme.of(
+                  context,
+                ).colorScheme.outline.withValues(alpha: 0.2),
               ),
             ),
             child: Row(
